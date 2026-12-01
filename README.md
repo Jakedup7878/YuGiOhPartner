@@ -16,7 +16,21 @@ It's built with Java 25 and Spring Boot.
 
 ## Running it
 
-_Coming in week 1._
+**You need:** JDK 25 and Docker Desktop (running). Maven isn't needed: the wrapper (`mvnw`) downloads the right version.
+
+```powershell
+# Build and run all tests (Testcontainers starts a throwaway Postgres)
+.\mvnw verify
+
+# Start the app (Docker Compose support starts Postgres from compose.yaml)
+.\mvnw spring-boot:run
+```
+
+Then open <http://localhost:8080/actuator/health>. It should show `"status":"UP"`.
+
+- **Database:** `pgvector/pgvector:pg17` on `localhost:5433` (db, user and password: `yugiohpartner`). It's on 5433 so it doesn't clash with a local Postgres on 5432. Data is kept in the `pgdata` Docker volume.
+- **API docs:** Swagger UI at <http://localhost:8080/swagger-ui.html>.
+- **Stop:** `Ctrl+C`. Spring stops the Postgres container too (`docker compose down -v` wipes its data).
 
 ## Docs
 

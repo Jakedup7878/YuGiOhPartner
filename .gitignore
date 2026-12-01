@@ -1,10 +1,35 @@
 # Build output
 target/
+build/
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
 
 # IDEs
 .idea/
 *.iml
+*.iws
+*.ipr
 .vscode/
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
 
 # OS files
 .DS_Store

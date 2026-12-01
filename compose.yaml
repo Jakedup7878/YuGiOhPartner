@@ -1,0 +1,19 @@
+services:
+  postgres:
+    # pgvector from day one: week 3 needs it, and switching images later is wasted work.
+    image: 'pgvector/pgvector:pg17'
+    environment:
+      - 'POSTGRES_DB=yugiohpartner'
+      - 'POSTGRES_USER=yugiohpartner'
+      - 'POSTGRES_PASSWORD=yugiohpartner'
+    ports:
+      # Host 5433, because a local PostgreSQL 18 service already listens on 5432.
+      - '5433:5432'
+    volumes:
+      - 'pgdata:/var/lib/postgresql/data'
+    labels:
+      # Tells Spring Boot's Docker Compose support to treat this custom image as Postgres.
+      org.springframework.boot.service-connection: postgres
+
+volumes:
+  pgdata:
