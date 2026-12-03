@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: YuGiOhPartner
+  jpa:
+    hibernate:
+      # Flyway owns the schema. Hibernate only checks that the entities match it.
+      ddl-auto: validate
+    # Lazy loading only works inside a service transaction, so mistakes show up in tests.
+    open-in-view: false
