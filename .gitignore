@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local database: rebuild it with `uv run python -m scripts.import_cards`
+*.db
+
+# IDEs
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local config and secrets: never commit these
+.env
+.env.*
+!.env.example
+*.local.*
+.claude/settings.local.json
+
+# Logs
+*.log
+logs/
